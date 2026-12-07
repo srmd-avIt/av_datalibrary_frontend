@@ -58,6 +58,7 @@ const APP_RESOURCES = [
   "Non Event Production",
   "Event Timeline",
   "Digital Recordings",
+  "Discard DR",
   "Audio Merge Project",
   "Wisdom Reels Archival",
   "ML formal & Informal",

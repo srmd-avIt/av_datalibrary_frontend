@@ -230,6 +230,7 @@ export function Sidebar({ activeView, onViewChange, collapsed, onToggleCollapse,
             { id: "non_event_production", label: "Non Event Production", icon: Database },
             { id: "eventtimeline", label: "Event Timeline", icon: Calendar },
             { id: "digitalrecordings", label: "Digital Recordings", icon: HardDrive},
+            { id: "digitalrecordings_discard", label: "Discard DR", icon: HardDrive},
             {
               id: "medialog-parent",
               label: "Media Log",

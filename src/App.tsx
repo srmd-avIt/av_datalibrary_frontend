@@ -1466,6 +1466,13 @@ VIEW_CONFIGS.data_sharing_nemiji = {
   columns: DATA_SHARING_COLUMNS
 };
 
+// Digital Recordings whose PreservationStatus is "Discard" (main view only shows Preserve/empty)
+VIEW_CONFIGS.digitalrecordings_discard = {
+  ...VIEW_CONFIGS.digitalrecordings,
+  title: "Discard DR",
+  apiEndpoint: "/digitalrecording/discard",
+};
+
 // Maps each view id to the exact resource name stored in user.permissions
 // (must match the labels in Sidebar.tsx and APP_RESOURCES in UserManagement.tsx).
 // View titles often differ from these names, so we can't rely on `title` for permission checks.
@@ -1476,6 +1483,7 @@ const VIEW_PERMISSION_RESOURCES: Record<string, string> = {
   non_event_production: "Non Event Production",
   eventtimeline: "Event Timeline",
   digitalrecordings: "Digital Recordings",
+  digitalrecordings_discard: "Discard DR",
   medialog_all: "ML formal & Informal",
   medialog_formal: "ML Formal",
   medialog_pending_gsheet: "MLFormal (Pending Push to DB)",
@@ -1698,7 +1706,7 @@ export default function App() {
       });
       return lookup;
     },
-    enabled: activeView === "digitalrecordings",
+    enabled: activeView === "digitalrecordings" || activeView === "digitalrecordings_discard",
     staleTime: 5 * 60 * 1000,
   });
 
@@ -1940,7 +1948,7 @@ case "satsang_dashboard":
       );
     }
     
-    const extraProps = activeView === "digitalrecordings"
+    const extraProps = (activeView === "digitalrecordings" || activeView === "digitalrecordings_discard")
       ? {
           groupEnabled: true,
           rowTransformer: (row: any) => {
